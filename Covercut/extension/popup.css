@@ -1,0 +1,58 @@
+body { background: var(--paper); width: 368px }
+main { width: 368px; padding: 17px 19px 0; font-size: .9rem; background: var(--paper) }
+.preview { margin: 15px 0 14px; height: 109px; border-radius: 13px; display: grid; place-items: center; overflow: hidden }
+.ticket { display:flex; background: #fffef7; align-items:center; justify-content:space-between; width: 216px; height: 71px;
+  border: 1.5px solid var(--ink); border-radius: 8px; padding: 0 16px; box-shadow: 3px 3px var(--ink); transform: rotate(-4deg) }
+.ticket .overline { font-size: .71rem; color: #323036; font-weight: bold }
+.barcode { width: 39px; height: 42px; background: repeating-linear-gradient(90deg, #1d1b20 0 1px, transparent 1px 4px,#1d1b20 4px 7px, transparent 7px 8px, #1d1b20 8px 10px, transparent 10px 12px) }
+#preview { width: 112px; height: 20px; background: #202025; border-radius: 4px; margin-top: 6px }
+#preview.blur { background: repeating-linear-gradient(90deg,black 0 4px,transparent 4px 7px, black 7px 14px, transparent 14px 18px); height: 15px; margin-bottom: 5px; opacity: .76; filter: blur(3px) }
+#preview.sticker { background: var(--swatch); text-align: center; border: 1px solid; font: 900 italic 14px/19px Arial,sans-serif }
+#palettes span { margin-left: 6px; font: bold italic .84rem Arial,sans-serif }
+.switch { display: flex; margin: 16px 0 }
+#cover,#lock { width: 100%; min-height: 42px }
+#cover { justify-content: flex-start }
+#cover kbd { margin-left: auto }
+#message { color: var(--quiet); font-size: .81rem; text-align:center; line-height: 1.34; margin: 10px 0 13px }
+#message.error { color: #a43812 }
+.controls { border-top: 1px solid var(--line); padding: 9px 0 15px }
+.mini { gap: 1px }
+#lock { margin-top: 6px; min-height: 37px }
+#confirm p { margin: 6px 0 }
+#confirm button { flex: 1 }
+main footer { border-top: 1px solid var(--line); margin: 0 -19px; padding: 14px 19px }
+main footer a:first-child { color: var(--ink); font-weight: 650 }
+.practice { width: 100%; background: #f4f3ef }
+.practice .workspace { min-height: 100vh; display: flex; justify-content: center; gap: clamp(24px,6vw,102px); align-items: center; padding: 38px 24px }
+.practice main { box-shadow: 0 13px 40px #2725380c; border: 1px solid var(--line); border-radius: 18px; flex-shrink: 0 }
+#exercise { max-width: 570px }
+#exercise h1 { font-size: clamp(2.4rem,4vw,3.8rem); line-height: .99; letter-spacing: -.068em; margin: 15px 0 }
+#exercise>p:not(.overline) { margin-top: 10px; max-width: 510px }
+#receipt { background: white; margin: 25px 0; border: 1px solid var(--line); border-radius: 14px; padding: 25px 28px; box-shadow: 0 4px 6px #00000005 }
+#receipt header { color: #514062; border-bottom: 1px dashed #c3b9c9; padding-bottom: 15px; font-size: .85rem }
+#receipt header strong { font-size: 1.25rem; letter-spacing: -.05em }
+#receipt h2 { font-size: 1.55rem; margin: 20px 0; letter-spacing: -.04em }
+#receipt h3 { font-weight: 550; font-size: .86rem; color: var(--quiet); margin-bottom: 5px }
+.details { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; margin-bottom: 25px }
+#receipt footer { font-size: .9rem; border-top: 1px dashed #c3b9c9; padding-top: 15px }
+#practice-menu { position:fixed; z-index: 4; box-shadow: 0 6px 12px #0002 }
+@media(max-width:860px) {
+  .practice .workspace { flex-direction:column; padding: 22px 10px }
+  .practice main { max-width: 100% }
+  #receipt { padding: 16px }
+}
+@media (max-width:400px) { .details { grid-template-columns: 1fr } }
+#quick-panel { margin: 11px 0 0; padding: 9px 11px; background:#f2ecfc; border:1px solid #e1d5f7; border-radius:10px; font-size:.82rem }
+#quick-panel summary { font-size:.88rem; font-weight:650; cursor:pointer }
+#quick-panel .filters { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:11px 0 }
+#quick-panel .filters label { display:flex; gap:5px; align-items:center; cursor:pointer }
+#quick-panel input { accent-color:#5e3596; margin:0; width:16px; height:16px }
+#terms { font:inherit; width:100%; min-height:44px; margin:4px 0; padding:6px; border:1px solid #9a8eb0; border-radius:6px; resize:vertical }
+#quick-panel button { flex:1; padding-inline:5px; font-size:.82rem }
+#quick-panel p { margin:0 0 8px; line-height:1.28; color:#4e465c; font-size:.78rem }
+.scanning :is(.preview,#cover,main>.switch) { display:none }
+.scanning .modes { margin-top:10px }
+#receipt>p { font-size:.94rem; margin-bottom:15px; overflow-wrap:anywhere }
+body:not(.practice) .preview { height:84px; margin:10px 0 }
+body:not(.practice) .ticket { height:62px }
+body:not(.practice) .switch { margin:11px 0 }

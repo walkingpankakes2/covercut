@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Covercut native menu fixture</title>
+<style>body{font:18px/1.6 system-ui;max-width:640px;margin:10vh auto;padding:18px}article{padding:18px 24px;border:1px solid #ccc;border-radius:12px}button{padding:10px;font:inherit}</style>
+<h1>Sample order</h1>
+<p>Highlight the order number and use your installed extension's right-click action. This page has no built-in masking code.</p>
+<article id="order">
+  <p>Order <b>#PC-20842</b></p>
+  <p>Ship to<br>12 Example Lane<br>Sample City, 01234</p>
+  <p>Reference for support <span>#PC-20842</span></p>
+</article>
+<p><button id="redraw">Redraw order</button></p>
+<script>
+  const order = document.getElementById('order');
+  const template = order.cloneNode(true);
+  document.getElementById('redraw').onclick = () => {
+    order.replaceChildren(...template.cloneNode(true).childNodes);
+  };
+</script>
+</html>

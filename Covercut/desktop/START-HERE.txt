@@ -1,0 +1,28 @@
+COVERCUT 3  /  WINDOWS, MAC AND LINUX
+
+1. Extract the whole ZIP. Open Covercut.html in desktop Chrome or Edge.
+2. Open a file or paste a screenshot. Choose Block or Sticker and drag over a detail.
+3. Check every cover. Use Export PNG or Export video to save a new file.
+
+The desktop folder has optional launchers for an app-style browser window.
+Windows    Open-Windows.cmd
+macOS      Open-macOS.command
+Linux      sh desktop/Open-Linux.sh
+
+If a launcher is blocked or your default browser is different, right-click
+Covercut.html and use Open With to choose Chrome or Edge. No launcher,
+admin access, account, terminal or installation is required for Studio.
+
+HIDE WORDS ON LIVE WEBPAGES
+
+1. Keep the extension folder in a permanent location.
+2. Open chrome://extensions or edge://extensions and enable Developer mode.
+3. Click Load unpacked and select the extension folder. Pin Covercut.
+4. Highlight text and right-click to cover it. Open the extension icon
+   to find emails, phone numbers or phrases on this page.
+5. Check every match. Reloading clears all covers.
+
+Open extension/popup.html to practice on fictional details without installing.
+Use Help in Studio for shortcuts. Use Block or Sticker for sensitive details.
+Review audio and the full recording before sharing. Automatic matches can
+miss data. Use a copy of your media and keep your originals.

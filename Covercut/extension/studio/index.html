@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Covercut Studio</title>
+  <link rel="icon" href="../assets/48.png">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header class="top">
+    <h1 class="brand"><img src="../assets/48.png" alt="">Covercut <span>Studio</span></h1>
+    <div class="right row">
+      <span class="row small" data-icon="shield">On-device editing</span>
+      <!-- standalone-extension-button -->
+      <button class="ghost" id="theme" data-icon="moon" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+      <button class="ghost" id="guide" data-icon="help">Help</button>
+    </div>
+  </header>
+  <main>
+    <div class="title row spread">
+      <div class="row actions">
+        <button id="import" data-icon="plus">Open file</button>
+        <button id="live" data-icon="record">Record screen</button>
+        <button id="reuse" data-icon="layers">Layouts &amp; batch</button>
+        <button id="end" hidden>End sharing</button>
+      </div>
+      <div class="row actions">
+        <button id="copy" data-icon="copy">Copy PNG</button>
+        <button id="export" class="dark" data-icon="download">Export PNG</button>
+        <button id="record" class="hot" data-icon="record" hidden>Start recording</button>
+        <button id="stop" class="hot" data-icon="stop" hidden>Stop &amp; save</button>
+      </div>
+    </div>
+    <input type="file" id="file" hidden accept="image/png,image/webp,image/jpeg,image/avif,video/*">
+    <section id="notice" role="status" hidden>
+      <span id="status"></span>
+      <a download id="save" hidden>Download again</a>
+      <button id="dismiss" class="ghost" data-icon="close" aria-label="Dismiss"></button>
+    </section>
+    <div class="workspace">
+      <div class="left-column">
+        <article class="card">
+          <div class="bar row spread">
+            <div class="row file"><strong class="row" data-icon="image" id="filename"><span>order-receipt.png</span></strong>
+              <small id="sample">Sample</small>
+            </div>
+            <div class="row tools">
+              <button type="button" class="ghost" id="undo" data-icon="undo" aria-label="Undo" title="Undo"></button>
+              <button type="button" class="ghost" id="redo" data-icon="redo" aria-label="Redo" title="Redo"></button>
+            </div>
+          </div>
+          <div class="dots" id="stage">
+            <div id="surface">
+              <canvas tabindex="0" aria-label="Cover editor. Drag to add a cover or press N. Use arrows to move and Alt plus arrows to resize." id="canvas" width="1280" height="800"></canvas>
+              <div id="selection" hidden><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="transport row" id="playback" hidden>
+            <button id="play" class="ghost" data-icon="play" aria-label="Play"></button>
+            <input type="range" min="0" step=".001" id="seek" value="0" aria-label="Playback position"><span id="clock"></span>
+          </div>
+          <div class="bottom row spread">
+            <span id="hint" class="row" data-icon="select"><span>Drag to cover. Click a cover to edit it.</span></span>
+            <div class="row zoom">
+              <span id="size">1280 × 800</span>
+              <button class="ghost" data-icon="minus" id="smaller" aria-label="Zoom out"></button>
+              <button class="ghost" id="fit" title="Fit to window">Fit</button>
+              <button class="ghost" data-icon="plus" id="larger" aria-label="Zoom in"></button>
+            </div>
+          </div>
+        </article>
+        <div class="audit row" id="audit">
+          <span data-icon="shield" class="row" id="review" role="status"><span></span></span>
+          <button class="ghost" id="solid">Make all solid</button>
+        </div>
+        <label id="include" class="switch" hidden>Include shared audio<input type="checkbox" id="audio"></label>
+        <label id="clip-sound" class="switch" hidden>Include original audio in export<input type="checkbox" id="sound" checked></label>
+        <p id="filehint" class="small">Drop an image or video here, or paste a screenshot.</p>
+      </div>
+      <aside class="card">
+        <div class="row spread bar"><h2 id="tool-title">Cover tools</h2>
+          <button id="new" class="ghost" data-icon="plus" title="Add a centered cover (N)">Add cover</button>
+        </div>
+        <fieldset id="options">
+          <div class="modes" role="group" aria-label="Cover style">
+            <button data-icon="blur" data-style="blur" aria-pressed="false">Blur</button>
+            <button data-icon="pixel" data-style="pixel" aria-pressed="false">Pixelate</button>
+            <button data-icon="block" data-style="block" aria-pressed="false">Block</button>
+            <button data-icon="sticker" data-style="sticker" aria-pressed="true">Sticker</button>
+          </div>
+          <div id="stickers">
+            <h3>Sticker style</h3>
+            <div class="catalog" id="catalog"></div>
+            <label for="label">Sticker text</label>
+            <input id="label" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Use the sticker label">
+          </div>
+          <div id="blur" hidden>
+            <label for="strength" class="row spread"><span id="strength-name">Blur strength</span><output id="amount"></output></label>
+            <input type="range" min="6" max="60" step="1" value="28" id="strength">
+            <p class="small">Blur and pixelation retain image detail. Use a block or sticker for sensitive information.</p>
+          </div>
+          <div id="block" hidden>
+            <h3>Block color</h3>
+            <div class="themes" id="blockcolors"></div>
+            <p class="small">A solid color hides every pixel inside the box.</p>
+          </div>
+          <section id="geometry" hidden>
+            <div class="row spread"><h3>Position &amp; size</h3><button class="ghost" id="duplicate" data-icon="copy">Duplicate</button></div>
+            <div class="coords">
+              <label>Left<input id="pos-x" type="number" step="1" min="0"></label>
+              <label>Top<input id="pos-y" type="number" step="1" min="0"></label>
+              <label>Width<input id="pos-w" type="number" step="1" min="1"></label>
+              <label>Height<input id="pos-h" type="number" step="1" min="1"></label>
+            </div>
+            <button id="done" class="ghost">Done editing</button>
+          </section>
+          <section id="motion" hidden>
+            <h3>Follow movement</h3>
+            <p class="small">Pause and mark a position. Seek ahead, then move or resize the cover to add another point.</p>
+            <div class="row"><button id="mark" data-icon="key">Mark position</button><button id="fixed" class="ghost">Make fixed</button></div>
+            <div id="points"></div>
+          </section>
+        </fieldset>
+        <section class="layers">
+          <div class="row spread"><h2>Covers <span id="count"></span></h2>
+            <button class="ghost" id="lock" data-icon="lock">Lock</button></div>
+          <div id="list"></div>
+        </section>
+      </aside>
+    </div>
+    <p id="announcement" class="sr" role="status"></p>
+    <footer class="row spread small">
+      <span>Covercut 3.0 · Free and open source</span>
+      <div class="row">
+        <a class="link" href="https://nexdecode.app/" rel="noopener noreferrer" target="_blank">NexDecode</a>
+        <a class="link" href="https://www.instagram.com/nexdecodeapp/" rel="noopener noreferrer" target="_blank" aria-label="NexDecode on Instagram">Instagram</a>
+      </div>
+    </footer>
+  </main>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="row spread"><h2 id="help-title">Working with Covercut</h2><button class="ghost" data-close data-icon="close" aria-label="Close help"></button></div>
+    <p>Open an image or video, or paste a screenshot. Place a block or sticker over each private detail. Review the whole result before sharing.</p>
+    <h3>Keyboard controls</h3>
+    <dl>
+      <dt>N</dt><dd>Add a cover in the center</dd>
+      <dt>Arrow keys</dt><dd>Move · hold Shift for 10 pixels</dd>
+      <dt>Alt / Option + arrows</dt><dd>Resize the selected cover</dd>
+      <dt>D · Delete · Esc</dt><dd>Duplicate · remove · deselect</dd>
+      <dt>Ctrl / ⌘ + Z</dt><dd>Undo · add Shift to redo</dd>
+      <dt>Space</dt><dd>Play or pause with the canvas focused</dd>
+    </dl>
+    <h3>On a webpage</h3>
+    <p>For live text masking, load the included <strong>extension</strong> folder in Chrome or Edge under Extensions → Developer mode → Load unpacked. Highlight text and right-click to cover it. Use <strong>Find &amp; cover</strong> in the toolbar popup to search for private details.</p>
+    <h3>Record or follow motion</h3>
+    <p>Keep this window visible. Screen recordings use fixed boxes. For moving details, import a clip and mark positions on the timeline. Covercut moves in straight lines between points. Always review cuts and fast movement. Audio is never redacted.</p>
+  </dialog>
+  <dialog id="layout-dialog" aria-labelledby="layout-title">
+    <div class="row spread"><h2 id="layout-title">Layouts &amp; batch</h2><button class="ghost" data-close data-icon="close" aria-label="Close layouts"></button></div>
+    <p>Reuse fixed positions on files of the same dimensions. Layouts save box coordinates only. Loading adds solid blocks and keeps existing covers.</p>
+    <div class="row"><button id="save-layout" data-icon="download">Save layout</button><button id="load-layout" data-icon="plus">Load layout</button></div>
+    <input id="layout-file" type="file" accept=".json,application/json" hidden>
+    <h3>Cover a set of screenshots</h3>
+    <p>Choose up to 20 images with identical dimensions. Review each with the current covers before downloading one ZIP. Blur and pixelation become solid blocks in the batch.</p>
+    <button id="batch" class="dark" data-icon="batch">Choose images</button>
+    <input id="batch-files" type="file" accept="image/png,image/jpeg,image/webp,image/avif" multiple hidden>
+    <p class="small" role="status" id="layout-info"></p>
+  </dialog>
+  <dialog id="batch-dialog" aria-labelledby="batch-title">
+    <div class="row spread"><h2 id="batch-title">Review screenshots</h2><button class="ghost" data-close data-icon="close" aria-label="Cancel batch"></button></div>
+    <p id="batch-status" role="status"></p>
+    <div class="batch-view"><canvas id="batch-preview" aria-label="Covered image preview"></canvas></div>
+    <p class="small">Check every detail. Cancel if a cover misses anything.</p>
+    <div class="row spread"><button id="batch-cancel" data-close>Cancel</button><button id="batch-next" class="dark">Approve &amp; next</button></div>
+  </dialog>
+  <script src="../shared.js"></script>
+  <script src="../ui.js"></script>
+  <script src="geometry.js"></script>
+  <script src="archive.js"></script>
+  <script src="drawing.js"></script>
+  <script src="studio.js"></script>
+  <script src="media.js"></script>
+  <script src="tools.js"></script>
+</body>
+</html>

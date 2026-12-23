@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Covercut",
+  "short_name": "Covercut",
+  "version": "3.0.0",
+  "minimum_chrome_version": "116",
+  "description": "Hide selected text before you record. Cover matching words, add privacy stickers and edit recordings on your device.",
+  "permissions": ["activeTab", "scripting", "contextMenus", "storage"],
+  "background": { "service_worker": "worker.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Covercut",
+    "default_icon": { "16": "assets/16.png", "32": "assets/32.png", "48": "assets/48.png", "128": "assets/128.png" }
+  },
+  "commands": {
+    "cover": {
+      "suggested_key": { "default": "Alt+Shift+X", "mac": "Alt+Shift+X" },
+      "description": "Cover selected text"
+    },
+    "undo": {
+      "suggested_key": { "default": "Alt+Shift+Z", "mac": "Alt+Shift+Z" },
+      "description": "Undo the last cover"
+    }
+  },
+  "icons": { "16": "assets/16.png", "32": "assets/32.png", "48": "assets/48.png", "128": "assets/128.png" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'"
+  }
+}

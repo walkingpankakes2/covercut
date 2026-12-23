@@ -1,0 +1,65 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #1d1b20;
+  --paper: #fffefa;
+  --quiet: #65636c;
+  --line: #dedde2;
+  --orange: #ff6036;
+  --lilac: #d3baff;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font: 16px/1.45 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ink);
+  background: #f4f3ef;
+}
+body { margin: 0 }
+h1,h2,h3,p { margin: 0 }
+a { color: inherit; text-underline-offset: .2em }
+button,input,select { color: inherit; font: inherit }
+button, .button {
+  background: white; text-decoration: none; cursor: pointer; border: 1px solid var(--line); border-radius: 10px;
+  min-height: 39px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 13px;
+  font-weight: 650; font-size: .9rem; letter-spacing: -.025em; transition: background .14s, box-shadow .14s;
+}
+button:hover, .button:hover { background: #f2f0f8; border-color: #b6b3be }
+button:active, .button:active { transform: translateY(1px) }
+button:disabled, button:disabled:hover { cursor: default; opacity: .43; transform: none }
+:is(button,a,input,select,canvas):focus-visible { outline: 3px solid #7356bd; outline-offset: 3px }
+[hidden] { display: none !important }
+svg { width: 19px; height: 19px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.brand { display: flex; gap: 9px; font-size: 1.52rem; font-weight: 800; align-items: center; letter-spacing: -.068em; line-height: 1.2 }
+.brand img { width: 33px; height: 33px }
+.ghost { border: 1px solid transparent; background: transparent; padding: 6px; min-height: 34px; min-width: 34px; border-radius: 8px }
+.dark { border-color: var(--ink); background: var(--ink); color: white }
+.dark:hover { background: #36323c; border-color: #36323c }
+.hot { border-color: var(--orange); background: var(--orange); color: #1a110e }
+.hot:hover { border-color: #ff764f; background: #ff764f }
+.link { font-size: .84rem; text-decoration: none; color: var(--quiet); font-weight: 550; display: inline-flex; align-items: center; gap: 6px }
+.link:hover { text-decoration: underline; color: var(--ink) }
+.link svg { width: 16px; height: 16px }
+kbd { font: 600 .77rem var(--mono); letter-spacing: -.03em; padding: 4px 6px; border-radius: 5px; background: #0000000c; border: 1px solid #0002 }
+.row { display: flex; align-items: center; gap: 8px }
+.spread { justify-content: space-between }
+.dots { background: radial-gradient(circle,#33195525 .85px,transparent 1px) 0 0 / 14px 14px, #e1d6fa }
+.small { font-size: .83rem; color: var(--quiet) }
+.overline { font: 600 .76rem var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--quiet) }
+.switch { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; font-size: .9rem; font-weight: 550 }
+.switch input { appearance: none; width: 36px; height: 21px; margin: 0; border-radius: 20px; background: #cecdd3; padding: 3px; cursor: pointer }
+.switch input::before { content: ''; display: block; width: 15px; height: 15px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0002 }
+.switch input:checked { background: var(--ink) }
+.switch input:checked::before { margin-left: auto }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px }
+.modes button { flex-direction: column; gap: 5px; min-height: 65px; font-size: .86rem; padding: 6px }
+.modes button[aria-pressed=true] { border-color: var(--ink); background: #f1eafb; box-shadow: inset 0 0 0 .6px var(--ink) }
+.modes svg { width: 22px; height: 22px }
+.themes { display: flex; gap: 8px; margin: 12px 0 0; align-items: center }
+.themes button { background: var(--swatch); border-radius: 50%; padding: 0; width: 28px; min-height: 28px; border: 1px solid #0002 }
+.themes button[aria-pressed=true] { outline: 2px solid currentColor; outline-offset: 1px }
+.themes button:focus-visible { outline-color: #6640d0 }
+.danger { color: #aa2e10 }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+:is(summary,textarea):focus-visible { outline:3px solid #7356bd; outline-offset:3px }
+@media (forced-colors:active) {
+  button[aria-pressed=true] { border:2px solid Highlight }
+  .switch input { appearance:auto }
+  .switch input::before { display:none }
+}
